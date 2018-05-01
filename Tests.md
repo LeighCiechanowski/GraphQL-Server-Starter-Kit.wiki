@@ -20,10 +20,10 @@ The imposter must return mock data for scaffold-graph to consume. Mock data shou
 ## 2. Add an imposter
 An imposter is a definition for a mock API. Imposters are to be added to `test/utils/imposters`, usually following the pattern of one imposter file per connector. Multiple routes can be defined in the file. Below is an example of an imposter file:
 ```js
-import articleMock from '../mocks/archive-article.json';
+import articleMock from '../mocks/article.json';
 
 const article = {
-  uri: 'archive/article/1234',
+  uri: 'article/1234',
   verb: 'GET',
   res: {
     statusCode: 200,
@@ -37,7 +37,7 @@ const article = {
 export default [article];
 ```
 
-The `uri` field from the example above will resolve to `http://mountebank:5001/archive/article/1234` . Ensure that all route URIs inside of an imposter file are prefixed for uniqueness. In the example above, `archive/` should be prefixed to all route URIs in that file.
+The `uri` field from the example above will resolve to `http://mountebank:5001/article/1234` . Ensure that all route URIs inside of an imposter file are prefixed for uniqueness. In the example above, `article/` should be prefixed to all route URIs in that file.
 
 Mock data can be imported and returned through the `responseBody` field on the `res` object. Ensure that JSON data is `stringified`.1
 
@@ -50,7 +50,7 @@ services:
     environment:
       - PORT=5000
       - NODE_ENV=production
-      - DISCOVERY_ARCHIVE_URL=http://mountebank:5001/archive
+      - ARTICLES_URL=http://mountebank:5001/articles
 ```
 
 Add the environment variable name to the environment section of the scaffold-graph service in `docker-compose.yml`, with the value being `http://mountebank:5001/{YOUR_API_PREFIX}`. `{YOUR_API_PREFIX}` is the prefix you used in your imposter file.
